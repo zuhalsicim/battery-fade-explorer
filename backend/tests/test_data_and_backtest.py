@@ -52,6 +52,28 @@ def test_backtest_has_one_row_per_cell_share_and_method():
     assert all(row.known < row.measured_end_of_life for row in rows)
 
 
+def test_half_life_known_discharges_use_round_half_to_even_and_match_published_means():
+    loaded = cells()
+    expected_known = {"B0005": 50, "B0006": 30, "B0007": 62, "B0018": 38}
+    actual_known = {
+        cell_id: backtest.known_at(0.5, cell.end_of_life)
+        for cell_id, cell in loaded.items()
+        if cell.end_of_life is not None
+    }
+    assert actual_known == expected_known
+
+    half_life_rows = [row for row in backtest.run(loaded) if row.share == 0.5]
+    for row in half_life_rows:
+        assert row.known == expected_known[row.cell]
+
+    by_method = {
+        method: {row.cell: abs(row.error) for row in half_life_rows if row.method == method and row.error is not None}
+        for method in ("whole_history", "recent_trend")
+    }
+    assert by_method["whole_history"] == {"B0005": 128, "B0006": 11, "B0007": 38, "B0018": 11}
+    assert by_method["recent_trend"] == {"B0005": 25, "B0006": 2, "B0007": 12, "B0018": 15}
+
+
 def test_backtest_summary_averages_absolute_errors():
     rows = [
         backtest.BacktestRow("A", 0.5, 30, 100, "whole_history", 110, 10),

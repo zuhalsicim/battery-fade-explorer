@@ -104,8 +104,22 @@ function maxKnown(cell: CellSummary): number {
   return cell.end_of_life === null ? cell.discharges : cell.end_of_life - 1;
 }
 
-function defaultKnown(cell: CellSummary): number {
+/** Round to the nearest integer, breaking half-way ties to the even integer (matches Python's round). */
+export function roundHalfToEven(value: number): number {
+  const floor = Math.floor(value);
+  const fraction = value - floor;
+  if (fraction > 0.5) {
+    return floor + 1;
+  }
+  if (fraction < 0.5) {
+    return floor;
+  }
+  return floor % 2 === 0 ? floor : floor + 1;
+}
+
+/** Default half-life discharge for the slider; matches backend/app/backtest.py known_at(0.5, life). */
+export function defaultKnown(cell: CellSummary): number {
   const life = cell.end_of_life ?? cell.discharges;
-  const halfOfLife = Math.max(30, Math.round(0.5 * life));
+  const halfOfLife = Math.max(30, cell.min_known, roundHalfToEven(0.5 * life));
   return Math.min(halfOfLife, maxKnown(cell));
 }

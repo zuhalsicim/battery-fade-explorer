@@ -34,7 +34,7 @@ The code is in [`backend/app/fade.py`](backend/app/fade.py).
 
 ## What came out
 
-Mean absolute error in discharges over the four cells. "Share of life known" means: the forecast was made with that share of the measured life already seen.
+Mean absolute error in discharges over the four cells. "Share of life known" means: the forecast was made with that share of the measured life already seen. Half-way shares round to the nearest even discharge (at 50 %: 50 for B0005, 30 for B0006, 62 for B0007 and 38 for B0018), matching the slider default when a cell opens.
 
 | Share of life known | Whole history | Recent trend |
 |---|---|---|

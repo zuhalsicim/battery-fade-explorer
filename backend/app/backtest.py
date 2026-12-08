@@ -64,7 +64,11 @@ class FixedDischargeSummary:
 
 
 def known_at(share: float, end_of_life: int) -> int:
-    """Discharges known at this share of life; never fewer than the recent-trend window."""
+    """Discharges known at this share of life; never fewer than the recent-trend window.
+
+    Uses Python's round-half-to-even so the backtest checkpoints and the page slider default
+    (`defaultKnown` in frontend/src/app/app.ts) agree on odd lifetimes.
+    """
     return max(round(share * end_of_life), RECENT_WINDOW, MIN_KNOWN)
 
 
