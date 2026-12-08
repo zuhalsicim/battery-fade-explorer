@@ -14,6 +14,8 @@ export interface CellSummary {
   threshold_ah: number;
   end_of_life: number | null;
   min_known: number;
+  /** Recent-trend window, copied from the backend constant. The slider default uses this. */
+  recent_window: number;
 }
 
 export interface Measurement {

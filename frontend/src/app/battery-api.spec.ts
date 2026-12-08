@@ -14,6 +14,7 @@ const summary: CellSummary = {
   threshold_ah: 1.48519,
   end_of_life: 101,
   min_known: 10,
+  recent_window: 30,
 };
 
 describe('BatteryApi', () => {

@@ -1,10 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Zuhal Karadavut
 
+import re
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from app.backtest import quadratic_end_of_life_errors
 from app.data import cells
+from app.fade import RECENT_WINDOW
 from app.main import app
 
 client = TestClient(app)
@@ -20,6 +24,24 @@ def test_cells_lists_the_four_study_cells():
     first = body[0]
     assert first["threshold_ah"] == round(0.8 * first["first_capacity_ah"], 5)
     assert first["end_of_life"] is not None
+    assert first["recent_window"] == RECENT_WINDOW
+
+
+def test_frontend_source_does_not_hard_code_the_recent_window():
+    """Frontend source must not contain a literal recent window of 30."""
+    root = Path(__file__).resolve().parents[2] / "frontend" / "src"
+    sources = list(root.rglob("*.ts"))
+    assert sources
+    constant = re.compile(r"\bRECENT_WINDOW\s*=")
+    literal = re.compile(r"(?:recent_window|recentWindow)\s*[:=]\s*30\b")
+    for path in sources:
+        text = path.read_text(encoding="utf-8")
+        assert constant.search(text) is None, path
+        if path.name.endswith(".spec.ts"):
+            continue
+        assert literal.search(text) is None, path
+    app = (root / "app" / "app.ts").read_text(encoding="utf-8")
+    assert re.search(r"\b30\b", app) is None
 
 
 def test_cell_detail_has_one_measurement_per_discharge():

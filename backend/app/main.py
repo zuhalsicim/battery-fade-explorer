@@ -13,7 +13,7 @@ from pydantic import BaseModel
 
 from . import backtest
 from .data import Cell, cells
-from .fade import MIN_KNOWN, predict
+from .fade import MIN_KNOWN, RECENT_WINDOW, predict
 
 app = FastAPI(title="Battery fade explorer", version="0.1.0")
 
@@ -33,6 +33,7 @@ class CellSummary(BaseModel):
     threshold_ah: float
     end_of_life: int | None
     min_known: int
+    recent_window: int
 
 
 class Measurement(BaseModel):
@@ -111,6 +112,7 @@ def summary_of(cell: Cell) -> dict[str, Any]:
     discharges = len(cell.capacity_ah)
     first_capacity_ah = cell.capacity_ah[0]
     min_known = MIN_KNOWN
+    recent_window = RECENT_WINDOW
     return {
         "id": cell.id,
         "discharges": discharges,
@@ -118,6 +120,7 @@ def summary_of(cell: Cell) -> dict[str, Any]:
         "threshold_ah": cell.threshold_ah,
         "end_of_life": cell.end_of_life,
         "min_known": min_known,
+        "recent_window": recent_window,
     }
 
 

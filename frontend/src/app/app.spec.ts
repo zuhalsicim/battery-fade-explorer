@@ -26,6 +26,7 @@ function summary(id: string, discharges: number, end_of_life: number | null): Ce
     threshold_ah: 1.6,
     end_of_life,
     min_known: 10,
+    recent_window: 30,
   };
 }
 

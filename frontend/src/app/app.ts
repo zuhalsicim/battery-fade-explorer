@@ -117,12 +117,9 @@ export function roundHalfToEven(value: number): number {
   return floor % 2 === 0 ? floor : floor + 1;
 }
 
-/** Recent-trend window. Same value as backend/app/fade.py RECENT_WINDOW. */
-export const RECENT_WINDOW = 30;
-
 /** Default half-life discharge for the slider; matches backend/app/backtest.py known_at(0.5, life). */
 export function defaultKnown(cell: CellSummary): number {
   const life = cell.end_of_life ?? cell.discharges;
-  const halfOfLife = Math.max(RECENT_WINDOW, cell.min_known, roundHalfToEven(0.5 * life));
+  const halfOfLife = Math.max(cell.recent_window, cell.min_known, roundHalfToEven(0.5 * life));
   return Math.min(halfOfLife, maxKnown(cell));
 }

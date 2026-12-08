@@ -13,6 +13,7 @@ const cell: CellDetail = {
   threshold_ah: 1.6,
   end_of_life: 5,
   min_known: 2,
+  recent_window: 30,
   capacity: [2, 1.9, 1.8, 1.7, 1.6, 1.5, 1.4, 1.3, 1.2, 1.13].map((capacity_ah, index) => ({
     discharge: index + 1,
     capacity_ah,
