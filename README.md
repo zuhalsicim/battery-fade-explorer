@@ -127,8 +127,8 @@ scripts/prepare_data.py   NASA archive to capacity table
 - The end of life is set at 80 % of the first measured capacity. Other definitions give other numbers.
 - All four cells come from one test series at one temperature.
 
-## Licence
+## License
 
-The code is under the Apache-2.0 licence ([LICENSE](LICENSE)). The measurements are NASA's; see "The data" above.
+The code is under the Apache-2.0 license ([LICENSE](LICENSE)). The measurements are NASA's; see "The data" above.
 
 **Author:** [Zuhal Karadavut (Zuhal Sicim · @zuhalsicim)](https://zuhalsicimkaradavut.com)
